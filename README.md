@@ -8,9 +8,11 @@ Find unpacked browser extensions across your projects and keep them in one Finde
 
 ## Install
 
-UnpackDock runs on Apple silicon and Intel Macs with macOS 14 or later. Download **UnpackDock-macOS.dmg** from [GitHub Releases](https://github.com/wonderl17/UnpackDock/releases), open the disk image and drag **UnpackDock** into **Applications**. Eject the disk image and launch the app from Applications.
+UnpackDock runs on Apple silicon and Intel Macs with macOS 14 or later. Download [UnpackDock-macOS.dmg](https://github.com/wonderl17/UnpackDock/releases/latest/download/UnpackDock-macOS.dmg), open the disk image and drag **UnpackDock** into **Applications**. Eject the disk image and launch the app from Applications.
 
-If a release is not available yet, you can [build from source](#development).
+**First launch on macOS.** The DMG is unsigned. The app uses an ad hoc signature with no Developer ID and has not been notarized by Apple. macOS may block the first launch. Only if you trust this download, follow [Apple’s instructions](https://support.apple.com/en-us/102445) under **System Settings → Privacy & Security → Open Anyway**.
+
+You can also [build from source](#development).
 
 ## Get started
 

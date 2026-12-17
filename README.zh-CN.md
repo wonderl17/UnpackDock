@@ -8,9 +8,11 @@
 
 ## 安装
 
-适用于 macOS 14 及以上，支持 Apple 芯片和 Intel 芯片的 Mac。前往 [GitHub Releases](https://github.com/wonderl17/UnpackDock/releases) 下载 **UnpackDock-macOS.dmg**。打开磁盘映像，把 **UnpackDock** 拖进「应用程序」，推出磁盘映像后从「应用程序」启动。
+适用于 macOS 14 及以上，支持 Apple 芯片和 Intel 芯片的 Mac。下载 [UnpackDock-macOS.dmg](https://github.com/wonderl17/UnpackDock/releases/latest/download/UnpackDock-macOS.dmg)。打开磁盘映像，把 **UnpackDock** 拖进「应用程序」，推出磁盘映像后从「应用程序」启动。
 
-如果尚未发布安装包，可以先[从源码构建](#开发)。
+**首次打开时**，macOS 可能会拦截应用。DMG 未签名，应用仅含本地临时签名，没有 Developer ID 签名，也未经过 Apple 公证。仅在你信任下载来源时，按 [Apple 的说明](https://support.apple.com/zh-cn/102445) 前往「系统设置 → 隐私与安全性 → 仍要打开」。
+
+你也可以[从源码构建](#开发)。
 
 ## 快速上手
 
@@ -41,7 +43,7 @@ swift test --filter LibraryTests
 open dist/UnpackDock.app
 ```
 
-**Sources/LibraryKit** 负责发现构建、检查文件和维护链接。**Sources/UnpackDock** 提供原生界面。脚本默认按本机架构生成临时签名的应用。运行 `./Tools/build-app.sh --dmg` 可生成通用安装包。设置环境变量 `UNPACKDOCK_SIGN_IDENTITY` 为本机 Developer ID Application 签名身份的名称，即可用该身份签名。发布前需单独完成 [Apple 公证](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)。
+**Sources/LibraryKit** 负责发现构建、检查文件和维护链接。**Sources/UnpackDock** 提供原生界面。脚本默认按本机架构生成临时签名的应用。运行 `./Tools/build-app.sh --dmg` 可生成通用安装包。设置环境变量 `UNPACKDOCK_SIGN_IDENTITY` 为本机 Developer ID Application 签名身份的名称，即可用该身份签名。如需公证，可另行申请 [Apple 公证](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)。
 
 修改链接逻辑时，请在临时目录中添加对应测试。示例使用虚构数据，避免包含真实插件代码、浏览器配置或个人路径。
 
